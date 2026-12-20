@@ -22,7 +22,7 @@ app.post("/api/analyze", async (req, res) => {
       method: "POST",
       headers: { Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: process.env.OPENROUTER_MODEL || "google/gemini-2.5-flash",
+        model: process.env.OPENROUTER_MODEL || "nvidia/nemotron-3.5-super-vl:free",
         temperature: 0.2,
         response_format: { type: "json_object" },
         messages: [{ role: "system", content: SYSTEM }, { role: "user", content: text }],
