@@ -89,12 +89,18 @@ export default function App() {
     const local = localChecks(parsed);
     setBusy(true);
     try {
-      const r = await fetch("/api/analyze", {
+      const r = await fetch(`${process.env.REACT_APP_API_URL || "https://runway-0069.onrender.com"}/api/analyze`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text: redact(text) }),
       });
-      const j = await r.json();
+      const raw = await r.text();
+      let j;
+      try {
+        j = JSON.parse(raw);
+      } catch {
+        throw new Error("API server returned a non-JSON response. Is the Render service awake and running `node server.js`? (Free tier can take ~60s to wake.)");
+      }
       if (!r.ok) throw new Error(j.error || "Request failed");
       const ai = (j.findings || []).filter(
         (f) => !local.out.some((l) => l.title.split(":")[0] === f.title.split(":")[0] && /duplicate/i.test(f.title) && l.rule)
