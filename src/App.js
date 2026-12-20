@@ -18,6 +18,7 @@ const AMT = /\$?\s?(\d{1,3}(?:,\d{3})+|\d+)\.\d{2}\s*$/;
 // Strip obvious identifiers before anything leaves the browser. Not perfect: review the text yourself.
 const redact = (t) =>
   t
+    .replace(/^\s*(Patient( Name)?|Name|Guarantor|Address)\s*:.*$/gim, "[NAME]")
     .replace(/\b\d{3}-\d{2}-\d{4}\b/g, "[SSN]")
     .replace(/\b[\w.+-]+@[\w-]+\.[\w.]+\b/g, "[EMAIL]")
     .replace(/\(?\b\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}\b/g, "[PHONE]")
@@ -121,7 +122,7 @@ export default function App() {
         <button onClick={run} disabled={busy || !text.trim()}>{busy ? "Analyzing…" : "Check my bill"}</button>
         <button className="ghost" onClick={() => setText(SAMPLE)}>Load sample</button>
       </div>
-      <p className="muted small">Names, SSNs, phones, emails, DOB and member IDs are masked in your browser before analysis. Check the text yourself anyway.</p>
+      <p className="muted small">Lines starting with Patient/Name/Guarantor/Address, plus SSNs, phones, emails, DOB and member IDs, are masked in your browser before analysis. Check the text yourself anyway.</p>
       {err && <div className="note warn">{err}</div>}
 
       {res && (
